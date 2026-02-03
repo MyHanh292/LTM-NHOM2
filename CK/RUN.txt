@@ -1,0 +1,36 @@
+========================================
+CloudVault - Chạy 3 Terminal Riêng
+========================================
+
+Mở 3 cửa sổ Command Prompt hoặc PowerShell:
+
+TERMINAL 1 - Backend API (Port 5000):
+=====================================
+cd g:\LTM\CK\backend_api
+python app.py
+
+TERMINAL 2 - Socket Server (Port 6000):
+=========================================
+cd g:\LTM\CK\socket_server
+python server.py
+
+TERMINAL 3 - Frontend (Port 8000):
+===================================
+cd g:\LTM\CK\frontend
+python server.py
+
+--------
+
+Sau khi 3 terminal chạy:
+
+Local (Máy bạn):
+http://localhost:8000
+
+LAN (Máy bạn bè):
+http://192.168.1.5:8000
+(Thay 192.168.1.5 = IP thực của bạn)
+
+--------
+
+Khi xong:
+Nhấn Ctrl+C ở mỗi terminal để dừng

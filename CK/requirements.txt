@@ -1,0 +1,58 @@
+# ========================================
+# CloudVault - Master Requirements
+# All dependencies for the entire project
+# ========================================
+
+# ========== BACKEND API (Flask) ==========
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-CORS==4.0.0
+python-dotenv==1.0.0
+python-socketio==5.9.0
+python-engineio==4.7.1
+werkzeug==2.3.7
+
+# ========== DATABASE ==========
+SQLAlchemy==2.0.21
+SQLite3  # Usually built-in with Python
+
+# ========== SOCKET COMMUNICATION ==========
+socket-io==0.2.1
+socketio==0.2.1
+
+# ========== FILE HANDLING ==========
+python-multipart==0.0.6
+werkzeug==2.3.7
+
+# ========== SECURITY & AUTHENTICATION ==========
+PyJWT==2.8.0
+python-jose==3.3.0
+passlib==1.7.4
+bcrypt==4.0.1
+
+# ========== UTILITIES ==========
+requests==2.31.0
+click==8.1.6
+colorama==0.4.6
+
+# ========== DEVELOPMENT TOOLS ==========
+pytest==7.4.0
+pytest-flask==1.2.0
+pytest-cov==4.1.0
+black==23.7.0
+flake8==6.0.0
+pylint==2.17.5
+
+# ========== DEPLOYMENT (Optional) ==========
+gunicorn==21.2.0
+waitress==2.1.2
+
+# ========== DATA SERIALIZATION ==========
+marshmallow==3.19.0
+
+# ========== ASYNC/CONCURRENCY ==========
+gevent==23.7.0
+gevent-websocket==0.10.1
+
+# ========== LOGGING ==========
+python-logging-loki==0.3.2

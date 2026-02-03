@@ -1,0 +1,29 @@
+CHẠY 3 TERMINAL - COPY/PASTE LỆNH NÀY
+
+==========================================
+
+TERMINAL 1 - Backend (Copy/Paste toàn bộ):
+cd g:\LTM\CK\backend_api && python app.py
+
+TERMINAL 2 - Socket (Copy/Paste toàn bộ):
+cd g:\LTM\CK\socket_server && python server.py
+
+TERMINAL 3 - Frontend (Copy/Paste toàn bộ):
+cd g:\LTM\CK\frontend && python server.py
+
+==========================================
+
+TRUY CẬP:
+Local: http://localhost:8000
+LAN:   http://192.168.1.5:8000
+
+DEMO:
+1. Mở 3 terminal, paste lệnh
+2. Chờ 5 giây
+3. Mở browser: http://localhost:8000
+4. Register account
+5. Upload file
+6. Bạn bè dùng: http://192.168.1.5:8000
+
+DỪNG:
+Nhấn Ctrl+C ở mỗi terminal

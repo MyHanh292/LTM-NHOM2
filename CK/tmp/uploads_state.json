@@ -1,113 +1,144 @@
 {
-  "1769363657785_Nhom2-PseudoCode.docx": {
-    "status": "stopped"
-  },
-  "1769363752262_Bắt đầu tải file.png": {
-    "status": "resumed",
-    "peer": "127.0.0.1:54932"
-  },
-  "1769399549162_video.mp4": {
-    "filename": "video.mp4",
-    "filesize": 109291567,
-    "offset": 37158912,
-    "status": "uploading",
-    "peer": "127.0.0.1:53965",
-    "metadata": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk0ODU5MTB9.ffdzpwEAlbvEYfDqkzsbwTdTst_SV1tJdgHf7nsXW8o",
-      "description": "",
-      "visibility": "public",
-      "tags": [
-        "um"
-      ]
-    },
-    "created_at": 1769399554.3094807
-  },
-  "1769400040650_1. Sildes bai giang.rar": {
-    "filename": "1. Sildes bai giang.rar",
-    "filesize": 8496127,
-    "offset": 3473408,
+  "1769839347852_BTL-NhomA-MangNangCao.pptx": {
+    "filename": "BTL-NhomA-MangNangCao.pptx",
+    "filesize": 31045007,
+    "offset": 11141120,
     "status": "stopped",
-    "peer": "127.0.0.1:63388",
+    "peer": "127.0.0.1:60954",
     "metadata": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk0ODYzNzJ9.fMMIjBHYj1gXwTnFFf3rEffX3AjlozITGmV8Vmh2_h8",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk5MjU3MjZ9.VApDvM1UCrO46XAeAC3QzuxLs4MYglHpxgy1H6gmaC0",
       "description": "",
       "visibility": "public",
       "tags": []
     },
-    "created_at": 1769400042.9880445
+    "created_at": 1769839361.0914967
   },
-  "1769400334410_1. Sildes bai giang.rar": {
-    "filename": "1. Sildes bai giang.rar",
-    "filesize": 8496127,
-    "offset": 5767168,
-    "status": "uploading",
-    "peer": "127.0.0.1:54283",
-    "metadata": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk0ODY3MTV9.3RVPeDsTwAVUKf77V7CiPVveVIQ5Dybz911rk7CpRCo",
-      "description": "",
-      "visibility": "public",
-      "tags": [
-        "hanh"
-      ]
-    },
-    "created_at": 1769400340.4339418
-  },
-  "1769519850698_btcc.zip": {
-    "filename": "btcc.zip",
-    "filesize": 86583376,
-    "offset": 16580608,
-    "status": "uploading",
-    "peer": "127.0.0.1:51336",
-    "metadata": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk2MDYwODB9.RLarfBsM3wJB8hVj6XE_ha4kb8YCMv4RmT70lrOaz0g",
-      "description": "",
-      "visibility": "public",
-      "tags": [
-        "hanh"
-      ]
-    },
-    "created_at": 1769519858.1427932
-  },
-  "1769519877689_video.mp4": {
-    "filename": "video.mp4",
-    "filesize": 109291567,
-    "offset": 24969216,
-    "status": "uploading",
-    "peer": "127.0.0.1:49810",
-    "metadata": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk2MDYwODB9.RLarfBsM3wJB8hVj6XE_ha4kb8YCMv4RmT70lrOaz0g",
-      "description": "",
-      "visibility": "public",
-      "tags": []
-    },
-    "created_at": 1769519880.3610864
-  },
-  "1769520296629_btcc.zip": {
-    "filename": "btcc.zip",
-    "filesize": 86583376,
+  "1769963826673_demo.mp4": {
+    "filename": "demo.mp4",
+    "filesize": 145288311,
     "offset": 2818048,
     "status": "uploading",
-    "peer": "127.0.0.1:58629",
+    "peer": "127.0.0.1:56184",
     "metadata": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk2MDYwODB9.RLarfBsM3wJB8hVj6XE_ha4kb8YCMv4RmT70lrOaz0g",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAwNTAyMDV9.QZqSZu61krfwyqQWvx2I-1YOltakUw4kEsDJUSOdf9Q",
       "description": "",
       "visibility": "public",
       "tags": []
     },
-    "created_at": 1769520299.0770473
+    "created_at": 1769963829.0500228
   },
-  "1769521364669_btcc.zip": {
-    "filename": "btcc.zip",
-    "filesize": 86583376,
-    "offset": 19398656,
-    "status": "stopped",
-    "peer": "127.0.0.1:64168",
+  "1769964192869_BTL-NhomA-MangNangCao.pptx": {
+    "filename": "BTL-NhomA-MangNangCao.pptx",
+    "filesize": 31045007,
+    "offset": 2031616,
+    "status": "uploading",
+    "peer": "127.0.0.1:58277",
     "metadata": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk2MDc3MTh9._0MDLSw00UvaAnedxEuM9p9QnqWh5Yf6C_7z5lSn_PM",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAwNTA1ODJ9.kuQAHjIM90wNc_qsh8JWz1NMQc44U7rdi1B61Kre-5o",
       "description": "",
       "visibility": "public",
       "tags": []
     },
-    "created_at": 1769521366.9281824
+    "created_at": 1769964195.005214
+  },
+  "1769964320732_BTL-NhomA-MangNangCao.pptx": {
+    "filename": "BTL-NhomA-MangNangCao.pptx",
+    "filesize": 31045007,
+    "offset": 786432,
+    "status": "stopped",
+    "peer": "127.0.0.1:49912",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAwNTA1ODJ9.kuQAHjIM90wNc_qsh8JWz1NMQc44U7rdi1B61Kre-5o",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1769964325.4250681
+  },
+  "1769966055607_demo.mp4": {
+    "filename": "demo.mp4",
+    "filesize": 145288311,
+    "offset": 655360,
+    "status": "uploading",
+    "peer": "127.0.0.1:60211",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAwNTI0NDJ9.Gy_7Yn4ZM4dJrocRP-0C7D5PRtp46Y4sCsElGm6gJV4",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1769966058.0564268
+  },
+  "1769968080122_demo.mp4": {
+    "filename": "demo.mp4",
+    "filesize": 145288311,
+    "offset": 7143424,
+    "status": "uploading",
+    "peer": "127.0.0.1:61454",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAwNTQ0NDd9.ktW-orzGAjsrAlmzsbaRo-1vaUUphmEyw0rLjd_ElMI",
+      "description": "",
+      "visibility": "public",
+      "tags": [
+        "Thiết kế mạng"
+      ]
+    },
+    "created_at": 1769968086.6628625
+  },
+  "1770050807235_demo.mp4": {
+    "filename": "demo.mp4",
+    "filesize": 145288311,
+    "offset": 45809664,
+    "status": "uploading",
+    "peer": "127.0.0.1:56857",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAxMzcwODB9.Dyq3Q_iNKiVzR-PezUdk6MjjRq5FrWWFcSjUoVf5wpI",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1770050809.3296869
+  },
+  "1770051040748_demo.mp4": {
+    "filename": "demo.mp4",
+    "filesize": 145288311,
+    "offset": 3014656,
+    "status": "uploading",
+    "peer": "127.0.0.1:57383",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAxMzc0MDN9.xcNE_qVCXliAipG9BZkQliYnJr716Pb6qylO46AmxvE",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1770051043.0945888
+  },
+  "1770051457055_demo.mp4": {
+    "filename": "demo.mp4",
+    "filesize": 145288311,
+    "offset": 11010048,
+    "status": "uploading",
+    "peer": "127.0.0.1:63680",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAxMzc4NDB9.EdpiwrB1cZET-W3yIZnay0S6hadTpmT6TUrT92IWdwU",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1770051459.761823
+  },
+  "1770118336669_2-PDF Bai giang - Dong cam (Empathize).pdf": {
+    "filename": "2-PDF Bai giang - Dong cam (Empathize).pdf",
+    "filesize": 5504570,
+    "offset": 3538944,
+    "status": "uploading",
+    "peer": "127.0.0.1:53468",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3NzAyMDQ2MjV9.bGn6jjTlpY7xRMurnGGJwpP-Z4d2KnT1JDUZx2H6EP8",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1770118344.887328
   }
 }

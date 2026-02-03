@@ -1,7 +1,29 @@
 // File: frontend/web/js/main.js
 // Script chung: menu, sidebar, navigation
 
-window.API_URL = "http://127.0.0.1:5000";
+// ===== AUTH GUARD =====
+// Kiểm tra xem trang hiện tại cần quyền đăng nhập không
+function protectPage() {
+    // Pages không cần đăng nhập: login, register, index
+    const publicPages = ['login.html', 'register.html', 'index.html'];
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    
+    if (!publicPages.includes(currentPage)) {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            alert("Vui lòng đăng nhập để truy cập!");
+            window.location.href = "login.html";
+            return false;
+        }
+    }
+    return true;
+}
+
+// Chạy kiểm tra auth khi trang load
+protectPage();
+
+// Use global config from config.js, fallback to localhost
+window.API_URL = window.API_URL || "http://localhost:5000";
 
 // Helper function format date safely
 function formatDate(dateStr) {

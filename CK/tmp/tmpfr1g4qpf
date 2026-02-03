@@ -1,0 +1,44 @@
+{
+  "1769839347852_BTL-NhomA-MangNangCao.pptx": {
+    "filename": "BTL-NhomA-MangNangCao.pptx",
+    "filesize": 31045007,
+    "offset": 11141120,
+    "status": "stopped",
+    "peer": "127.0.0.1:60954",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJleHAiOjE3Njk5MjU3MjZ9.VApDvM1UCrO46XAeAC3QzuxLs4MYglHpxgy1H6gmaC0",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1769839361.0914967
+  },
+  "1769839552833_BTL-NhomA-MangNangCao.pptx": {
+    "filename": "BTL-NhomA-MangNangCao.pptx",
+    "filesize": 31045007,
+    "offset": 23134208,
+    "status": "uploading",
+    "peer": "127.0.0.1:50365",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozLCJleHAiOjE3Njk5MjU5MTl9.LbLOsxYQnmVvh1DjZFTmzpZfg0CaAWfBHhOMWwYPhuA",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1769839560.4920132
+  },
+  "1769839545467_BTL-NhomA-MangNangCao.pptx": {
+    "filename": "BTL-NhomA-MangNangCao.pptx",
+    "filesize": 31045007,
+    "offset": 4259840,
+    "status": "uploading",
+    "peer": "127.0.0.1:65189",
+    "metadata": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozLCJleHAiOjE3Njk5MjU5MTl9.LbLOsxYQnmVvh1DjZFTmzpZfg0CaAWfBHhOMWwYPhuA",
+      "description": "",
+      "visibility": "public",
+      "tags": []
+    },
+    "created_at": 1769839565.348581
+  }
+}

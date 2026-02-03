@@ -809,6 +809,23 @@ def log_document_view(current_user, doc_id):
         db.session.rollback()
         return jsonify({'message': 'Lỗi ghi lại lần xem'}), 500
 
+@app.route('/api/documents/<int:doc_id>/view', methods=['DELETE'])
+@token_required
+def delete_view_history(current_user, doc_id):
+    """ Xóa lịch sử xem tài liệu """
+    try:
+        view = UserDocumentView.query.filter_by(user_id=current_user.id, document_id=doc_id).first()
+        if not view:
+            return jsonify({'message': 'Lịch sử không tồn tại'}), 404
+        
+        db.session.delete(view)
+        db.session.commit()
+        return jsonify({'message': 'Đã xóa khỏi lịch sử xem'}), 200
+    except Exception as e:
+        print(f"Lỗi xóa view: {e}")
+        db.session.rollback()
+        return jsonify({'message': 'Lỗi xóa lịch sử'}), 500
+
 @app.route('/api/documents/search', methods=['GET'])
 @token_required
 def search_documents(current_user): 

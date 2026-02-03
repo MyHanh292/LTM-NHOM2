@@ -1,5 +1,6 @@
 /* ========== CẤU HÌNH ========== */
-const API_BASE = "http://localhost:5000/api"; // sửa nếu backend đổi port / domain
+// Use global config from config.js, fallback to localhost
+const API_BASE = window.API_BASE || "http://localhost:5000/api";
 const TOKEN_KEY = "token"; // key lưu token trong localStorage
 const USER_KEY = "user";   // key lưu thông tin user (nếu backend trả)
 

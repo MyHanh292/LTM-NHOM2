@@ -2,6 +2,15 @@
 // 🚀 UPLOAD LOGIC (Socket.IO TCP Bridge)
 // =============================================
 
+// ===== AUTH CHECK =====
+window.addEventListener("DOMContentLoaded", () => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        alert("Vui lòng đăng nhập để tải lên tài liệu!");
+        window.location.href = "login.html";
+    }
+});
+
 // ===== DOM Elements =====
 const dropZone = document.getElementById("dropZone");
 const fileInput = document.getElementById("fileInput");
@@ -21,7 +30,7 @@ const descriptionEl = document.getElementById("description");
 
 // ===== State Variables =====
 let selectedFile = null;
-let socket = null; // Đây sẽ là socket.io
+let socket = null; 
 let uploadState = {
     file: null,
     upload_id: null,
@@ -29,7 +38,63 @@ let uploadState = {
     chunk_size: 65536,
     isPaused: false,
     isStopped: false,
+    isCompleted: false,
+    metadataSaved: false,
 };
+
+// ===== LOAD PERSISTED STATE (Khôi phục upload bị ngắt) =====
+function loadPersistedUploadState() {
+    try {
+        const persisted = sessionStorage.getItem("uploadState");
+        if (persisted) {
+            const state = JSON.parse(persisted);
+            uploadState.upload_id = state.upload_id;
+            uploadState.offset = state.offset;
+            uploadState.chunk_size = state.chunk_size;
+            uploadState.isPaused = state.isPaused;
+            
+            console.log("✅ Khôi phục upload từ lần trước:", state.upload_id);
+            
+            if (state.filename) {
+                dropZone.innerHTML = `<p>📄 ${state.filename} (${(state.filesize / 1024 / 1024).toFixed(2)} MB) - Tiếp tục upload</p>`;
+                setStatus(`Tiếp tục upload từ: ${(state.offset / 1024 / 1024).toFixed(2)} MB / ${(state.filesize / 1024 / 1024).toFixed(2)} MB`, "info");
+                updateProgress(state.offset, state.filesize);
+                startBtn.disabled = false;
+                startBtn.textContent = "▶️ Tiếp tục";
+                
+                visibilityEl.value = state.visibility || "private";
+                tagsEl.value = state.tags || "";
+                descriptionEl.value = state.description || "";
+            }
+        }
+    } catch (e) {
+        console.warn("Không thể khôi phục upload state:", e);
+    }
+}
+
+window.addEventListener("DOMContentLoaded", loadPersistedUploadState);
+
+// ===== PERSIST STATE =====
+function persistUploadState() {
+    if (uploadState.file && uploadState.upload_id) {
+        const state = {
+            upload_id: uploadState.upload_id,
+            filename: uploadState.file.name,
+            filesize: uploadState.file.size,
+            offset: uploadState.offset,
+            chunk_size: uploadState.chunk_size,
+            isPaused: uploadState.isPaused,
+            visibility: visibilityEl.value,
+            tags: tagsEl.value,
+            description: descriptionEl.value
+        };
+        sessionStorage.setItem("uploadState", JSON.stringify(state));
+    }
+}
+
+function clearPersistedUploadState() {
+    sessionStorage.removeItem("uploadState");
+}
 
 // =============================================
 // 🎨 UI & Drag/Drop Events
@@ -47,6 +112,7 @@ function handleFileSelect(file) {
     dropZone.innerHTML = `<p>📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</p>`;
     resetUI();
     startBtn.disabled = false;
+    startBtn.textContent = "▶️ Bắt đầu";
 }
 
 // =============================================
@@ -55,25 +121,21 @@ function handleFileSelect(file) {
 startBtn.addEventListener("click", startUpload);
 pauseBtn.addEventListener("click", () => {
     uploadState.isPaused = true;
-    // Gửi lệnh pause tới server TCP (qua cầu nối)
     sendJsonMessage({ action: "pause", upload_id: uploadState.upload_id });
 });
 resumeBtn.addEventListener("click", () => {
     uploadState.isPaused = false;
-    // Gửi lệnh resume và kích hoạt lại sendChunk
     sendJsonMessage({ action: "resume", upload_id: uploadState.upload_id });
     sendChunk(); 
 });
 stopBtn.addEventListener("click", () => {
     uploadState.isStopped = true;
     if (socket) {
-        // Gửi lệnh stop và ngắt kết nối
         sendJsonMessage({ action: "stop", upload_id: uploadState.upload_id });
         socket.disconnect(); 
     }
     resetUI();
     setStatus("⛔ Đã hủy upload. Vui lòng chọn file khác để tiếp tục.", "error");
-    // Clear selected file - cannot re-upload same file after cancel
     selectedFile = null;
     dropZone.innerHTML = `<div class="drop-content">
         <p class="drop-title">📎 Kéo tệp vào đây</p>
@@ -85,81 +147,67 @@ stopBtn.addEventListener("click", () => {
 });
 
 // =============================================
-// SOCKET.IO & UPLOAD LOGIC (SỬA LẠI)
+// SOCKET.IO & UPLOAD LOGIC
 // =============================================
 
-/**
- * 1. Bắt đầu quá trình: Kết nối Socket.IO
- */
 async function startUpload() {
-    if (!selectedFile) { setStatus("Vui lòng chọn tệp!", "error"); return; }
+    // Sửa lỗi gọi hàm isLoggedIn chưa định nghĩa nếu không có file config.js
+    const isLoggedIn = () => !!localStorage.getItem("token");
     if (!isLoggedIn()) { setStatus("Vui lòng đăng nhập để upload!", "error"); return; }
-
-    setStatus("Đang kết nối tới cầu nối...", "info");
-    startBtn.disabled = true;
-
-    // Khởi tạo trạng thái
-    uploadState.file = selectedFile;
-    uploadState.offset = 0;
-    uploadState.isPaused = false;
-    uploadState.isStopped = false;
-
-    // Kết nối tới Socket.IO server (cổng 5000, cùng với Flask)
-    // URL này đã bao gồm /socket.io/ theo mặc định
-    connectToSocketIO("http://localhost:5000");
+    
+    if (uploadState.offset > 0 && uploadState.upload_id && selectedFile) {
+        console.log("Tiếp tục upload:", uploadState.upload_id);
+        startBtn.disabled = true;
+        setStatus("Đang kết nối lại để tiếp tục...", "info");
+        const serverUrl = window.API_URL || "http://localhost:5000";
+        connectToSocketIO(serverUrl);
+    } else {
+        if (!selectedFile) { setStatus("Vui lòng chọn tệp!", "error"); return; }
+        setStatus("Đang kết nối tới cầu nối...", "info");
+        startBtn.disabled = true;
+        uploadState.file = selectedFile;
+        uploadState.offset = 0;
+        uploadState.isPaused = false;
+        uploadState.isStopped = false;
+        uploadState.metadataSaved = false;
+        const serverUrl = window.API_URL || "http://localhost:5000";
+        connectToSocketIO(serverUrl);
+    }
 }
 
-/**
- * 2. Kết nối Socket.IO (thay vì WebSocket)
- */
 function connectToSocketIO(url) {
     socket = io(url);
-
     socket.on("connect", () => {
         setStatus("✅ Kết nối thành công. Đang gửi metadata...", "info");
         sendStartMessage();
     });
-
-    // Lắng nghe phản hồi từ server TCP (đã được chuyển tiếp)
     socket.on("tcp_response", (data) => {
         handleSocketMessage(data);
     });
-
     socket.on("connect_error", (err) => {
         console.error("Lỗi Socket.IO:", err);
-        setStatus("Lỗi kết nối máy chủ (Socket.IO Error).", "error");
+        setStatus("Lỗi kết nối máy chủ.", "error");
         resetUI();
     });
-
     socket.on("disconnect", () => {
-        if (!uploadState.isStopped) {
-            setStatus("Mất kết nối máy chủ.", "error");
+        if (!uploadState.isStopped && !uploadState.isCompleted) {
+            setStatus("Mất kết nối máy chủ. Vui lòng thử lại.", "error");
             resetUI();
         }
     });
 }
 
-/** Helper: Gửi tin nhắn JSON qua cầu nối */
 function sendJsonMessage(obj) {
-    if (socket && socket.connected) {
-        socket.emit('tcp_message', obj);
-    }
+    if (socket && socket.connected) socket.emit('tcp_message', obj);
 }
 
-/** Helper: Gửi tin nhắn Bytes (chunk) qua cầu nối */
 function sendBytes(chunk) {
-    if (socket && socket.connected) {
-        socket.emit('tcp_message', chunk);
-    }
+    if (socket && socket.connected) socket.emit('tcp_message', chunk);
 }
 
-/**
- * 3. Gửi thông tin bắt đầu (Metadata)
- */
 function sendStartMessage() {
     const token = localStorage.getItem("token"); 
     const tagsArray = tagsEl.value.split(',').map(t => t.trim()).filter(t => t);
-
     const message = {
         action: "start",
         upload_id: uploadState.upload_id,
@@ -173,12 +221,9 @@ function sendStartMessage() {
             tags: tagsArray
         }
     };
-    sendJsonMessage(message); // Gửi qua cầu nối
+    sendJsonMessage(message);
 }
 
-/**
- * 4. Xử lý phản hồi từ Server (Đã chuyển tiếp qua Socket.IO)
- */
 function handleSocketMessage(data) {
     if (data.status !== "ok") {
         setStatus(`Lỗi từ server: ${data.reason}`, "error");
@@ -187,47 +232,47 @@ function handleSocketMessage(data) {
         return;
     }
 
-    // Server phản hồi 'start' OK
     if (data.offset !== undefined && uploadState.offset === 0) {
         uploadState.offset = data.offset;
         uploadState.chunk_size = data.chunk_size || uploadState.chunk_size;
-
         setStatus("Đang bắt đầu upload...", "info");
         pauseBtn.disabled = false;
         stopBtn.disabled = false;
-
         sendChunk(); 
     }
-
-    // Server phản hồi 'chunk' OK (ACK)
     else if (data.offset !== undefined) {
         updateProgress(data.offset, uploadState.file.size);
         uploadState.offset = data.offset;
+        persistUploadState();
 
         if (data.offset < uploadState.file.size) {
-            sendChunk(); // Gửi chunk tiếp
+            sendChunk();
         } else {
+            // =============================================
+            // PHẦN SỬA ĐIỀU HƯỚNG - GIỮ NGUYÊN HIỂN THỊ CỦA BẠN
+            // =============================================
+            uploadState.isCompleted = true;
+            clearPersistedUploadState();
+            
             const completeTime = new Date().toLocaleString('vi-VN', {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
             });
-            setStatus(`✅ Upload hoàn tất! Tải lên lúc: ${completeTime}`, "success");
+            
+            setStatus(`✅ Tải lên xong! Đang lưu thông tin...`, "success");
             document.getElementById("uploadTime").textContent = `⏰ ${completeTime}`;
             progressBar.style.width = "100%";
             resetUI();
-            socket.disconnect();
-            setTimeout(() => window.location.href = "myfiles.html", 2000); // Redirect to My Documents
+            
+            // Chờ một chút rồi mới điều hướng để tránh bị ghi đè dữ liệu (gây ra 2 file)
+            setTimeout(() => {
+                if (socket) socket.disconnect();
+                window.location.href = "documents.html"; 
+            }, 1500);
         }
     }
 }
 
-/**
- * 5. Vòng lặp gửi Chunk (phần chính)
- */
 async function sendChunk() {
     if (uploadState.isPaused || uploadState.isStopped || !socket || !socket.connected) {
         if(uploadState.isPaused) {
@@ -240,38 +285,21 @@ async function sendChunk() {
 
     pauseBtn.disabled = false;
     resumeBtn.disabled = true;
+    
+    // Giữ nguyên hiển thị tiến trình của bạn
     const percent = ((uploadState.offset / uploadState.file.size) * 100).toFixed(0);
-    const now = new Date().toLocaleString('vi-VN', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-    });
+    const now = new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     setStatus(`Đang tải... ${percent}% | ${now}`, "info");
 
     const start = uploadState.offset;
     const end = Math.min(start + uploadState.chunk_size, uploadState.file.size);
     const chunk = uploadState.file.slice(start, end);
-    const chunkLength = chunk.size;
 
-    if (chunkLength === 0) {
-        return;
-    }
-
-    // 1. Gửi Header (JSON)
-    const header = {
-        action: "chunk",
-        upload_id: uploadState.upload_id,
-        offset: start,
-        length: chunkLength,
-    };
-    sendJsonMessage(header);
-
-    // 2. Gửi Data (Binary) - Small delay for visibility
+    sendJsonMessage({ action: "chunk", upload_id: uploadState.upload_id, offset: start, length: chunk.size });
     await new Promise(resolve => setTimeout(resolve, 100));
     sendBytes(chunk);
 }
 
-// =Cập nhật UI
 function updateProgress(loaded, total) {
     const percent = total > 0 ? (loaded / total) * 100 : 0;
     progressBar.style.width = percent + "%";
@@ -279,26 +307,19 @@ function updateProgress(loaded, total) {
 
 function setStatus(message, type = "info") {
     statusText.textContent = message;
-    statusText.className = `status-text ${type}`; // info, success, error
-    
-    // Show current timestamp if upload completes
+    statusText.className = `status-text ${type}`;
     if (type === "success") {
         const now = new Date();
         const time = now.toLocaleString('vi-VN', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
         });
         document.getElementById("uploadTime").textContent = `⏰ Tải lên lúc: ${time}`;
     }
 }
 
-
 function resetUI() {
-    startBtn.disabled = !selectedFile; // Only enable if file is selected AND not stopped
+    startBtn.disabled = !selectedFile;
     pauseBtn.disabled = true;
     resumeBtn.disabled = true;
     stopBtn.disabled = true;

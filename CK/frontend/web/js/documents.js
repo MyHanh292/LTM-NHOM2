@@ -1,7 +1,7 @@
 // File: frontend/web/js/myfiles.js
 
 // Định nghĩa địa chỉ API Backend (từ app.py)
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = window.API_URL || "http://localhost:5000";
 
 function formatDate(dateStr) {
     if (!dateStr) return 'N/A';

@@ -1,7 +1,7 @@
 // File: frontend/web/js/recent.js
 // Hiển thị tài liệu đã xem gần đây
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = window.API_URL || "http://localhost:5000";
 
 // Helper function format date safely
 function formatDate(dateStr) {
@@ -86,12 +86,59 @@ function renderRecentlyViewed(files, token, container) {
         infoRow3.className = 'info-row';
         infoRow3.innerHTML = `<strong>Ngày tải:</strong> <span>${formatDate(file.created_at)}</span>`;
         
+        // Action buttons
+        const actions = document.createElement('div');
+        actions.className = 'doc-card-actions';
+        
+        const viewBtn = document.createElement('button');
+        viewBtn.className = 'btn-action btn-view';
+        viewBtn.type = 'button';
+        viewBtn.textContent = '👁️ Xem';
+        viewBtn.onclick = () => {
+            if (file.file_path) {
+                window.location.href = `${API_URL}/storage/uploads/${file.file_path}`;
+            }
+        };
+        
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'btn-action btn-delete';
+        deleteBtn.type = 'button';
+        deleteBtn.textContent = '🗑️ Xóa khỏi lịch sử';
+        deleteBtn.onclick = async () => {
+            if (confirm('Bạn chắc chắn muốn xóa khỏi lịch sử xem?')) {
+                try {
+                    const response = await fetch(`${API_URL}/api/documents/${file.id}/view`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    if (response.ok) {
+                        fileCard.remove();
+                        if (container.children.length === 0) {
+                            container.innerHTML = "<p>Chưa có tài liệu nào được xem gần đây.</p>";
+                        }
+                    } else {
+                        alert('Lỗi xóa lịch sử xem');
+                    }
+                } catch (error) {
+                    console.error('Lỗi:', error);
+                    alert('Lỗi xóa lịch sử xem');
+                }
+            }
+        };
+        
+        actions.appendChild(viewBtn);
+        actions.appendChild(deleteBtn);
+        
         fileCard.appendChild(title);
         fileCard.appendChild(owner);
         fileCard.appendChild(desc);
         fileCard.appendChild(infoRow1);
         fileCard.appendChild(infoRow2);
         fileCard.appendChild(infoRow3);
+        fileCard.appendChild(actions);
         
         container.appendChild(fileCard);
     });

@@ -1,43 +1,55 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <title>Kho lưu trữ của tôi | Studocu</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
+  <meta charset="UTF-8">
+  <title>Tài liệu của tôi | CloudVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/documents.css"> </head>
+
 <body>
-  <header class="header">
-    <div class="logo"><img src="assets/logo.jpg"><span>Studocu</span></div>
-    <div class="user-actions"><img src="assets/avatar.jpg" class="avatar" id="userAvatar"></div>
-  </header>
+  <header class="header">
+    <div class="logo">
+        <img src="assets/Logo.png" alt="CloudVault Logo">
+    </div>
+    <div class="title">CloudVault</div>
+    <div class="user-actions">
+        <span id="userName"></span>
+        <button id="logoutBtn">Đăng xuất</button>
+    </div>
+  </header>
 
-  <aside class="sidebar">
-    <h3>Tài khoản</h3>
-    <a href="upload.html" class="btn-new">+ Mới</a>
-    <ul>
-        <li><a href="index.html">🏠 Trang chủ</a></li>
-        <li><a href="documents.html">📁 Kho lưu trữ của tôi</a></li> <li><a href="recent.html">🕓 Nội dung gần đây</a></li>
-        <li><a href="trash.html">🗑️ Thùng rác</a></li>
-        <li><a href="favorites.html">❤️ Bộ nhớ</a></li>
-    </ul>
-    <hr>
-    <ul>
-        <li><a href="settings.html">⚙️ Cài đặt</a></li>
-    </ul>
-</aside>
+  <nav class="nav-bar">
+    <ul>
+        <li><a href="index.html">📊 Dashboard</a></li>
+        <li><a href="documents.html" class="active">📂 Tài liệu</a></li> 
+        <li><a href="recent.html">⏱️ Gần đây</a></li>
+        <li><a href="favorites.html">❤️ Yêu thích</a></li>
+        <li><a href="trash.html">🗑️ Rác</a></li>
+        <li><a href="settings.html">⚙️ Cấu hình</a></li>
+    </ul>
+    <a href="upload.html" class="btn-new">📤 Tải lên</a>
+  </nav>
 
-  <main class="content">
-    <h2>📂 Kho lưu trữ của tôi</h2>
-    <p>Danh sách tài liệu đã tải lên sẽ hiển thị ở đây.</p>
-    <div id="file-list-container"></div>
-    <p id="loading-text">Đang tải dữ liệu...</p>
-  </main>
+  <main class="content-container">
+    <div class="content-header">
+        <h2>📂 Tài liệu của tôi</h2>
+        <p>Quản lý tất cả tệp tin bạn đã tải lên CloudVault.</p>
+    </div>
 
-  <footer class="footer">
-    <p>Studocu Việt Nam © 2025</p>
-  </footer>
-    <script src="js/api.js"></script>
-  <script src="js/myfiles.js"></script>
-  <script src="js/main.js"></script>
+    <div id="file-list-container" class="file-grid">
+        </div>
+
+    <div id="loading-status">
+        <p id="loading-text">Đang tải dữ liệu...</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>CloudVault Việt Nam © 2026</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/documents.js"></script> <script src="js/main.js"></script>
 </body>
-</html>
+</html> 

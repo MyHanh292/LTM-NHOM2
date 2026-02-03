@@ -1,7 +1,7 @@
 // File: frontend/web/js/myfiles.js
 // Manage user's uploaded documents
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = window.API_URL || "http://localhost:5000";
 
 // Helper function format date safely
 function formatDate(dateStr) {
